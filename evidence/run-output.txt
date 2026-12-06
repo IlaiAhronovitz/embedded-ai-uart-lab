@@ -1,0 +1,38 @@
+Python 3.12.9 on Windows
+
+$ python uart_demo.py
+Synthetic host model; not a Zephyr or hardware execution.
+CAPACITY: free=20, requested=32, copied=20, dropped=12, delivered=20
+BUG (ignored return): copied=20, reported_dropped=0 (expected 12)
+SCHEDULE drain between: packets=[1, 2, 1], dropped=0
+SCHEDULE burst then drain: packets=[1, 2], dropped=32
+WRAP offset=0: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0
+WRAP offset=63: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0
+WRAP offset=33: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0
+BUG (wrap read) offset=63: bytes=58, packets=[2], dropped=0 (expected 64 bytes and packets [1, 2])
+RECOVERY correct: packets=[2], bad_checksums=1, discarded=20
+RECOVERY buggy: packets=[], bad_checksums=1, discarded=51
+WIRE-TIME arithmetic only: 2.777778 ms
+Exit code: 0
+
+$ python -m unittest -v test_uart_demo.py
+test_back_to_back_and_all_two_chunk_splits (test_uart_demo.HostTests.test_back_to_back_and_all_two_chunk_splits) ... ok
+test_byte_at_a_time (test_uart_demo.HostTests.test_byte_at_a_time) ... ok
+test_capacity_32_20_12 (test_uart_demo.HostTests.test_capacity_32_20_12) ... ok
+test_full_empty_and_zero_length (test_uart_demo.HostTests.test_full_empty_and_zero_length) ... ok
+test_isolated_packet (test_uart_demo.HostTests.test_isolated_packet) ... ok
+test_literal_packet_fixtures (test_uart_demo.HostTests.test_literal_packet_fixtures) ... ok
+test_partial_insertion_then_parser_recovery (test_uart_demo.HostTests.test_partial_insertion_then_parser_recovery) ... ok
+test_ring_against_independent_fifo_model (test_uart_demo.HostTests.test_ring_against_independent_fifo_model) ... ok
+test_same_packets_with_two_consumer_schedules (test_uart_demo.HostTests.test_same_packets_with_two_consumer_schedules) ... ok
+test_tests_detect_bad_resynchronization (test_uart_demo.HostTests.test_tests_detect_bad_resynchronization) ... ok
+test_tests_detect_ignored_return_value (test_uart_demo.HostTests.test_tests_detect_ignored_return_value) ... ok
+test_tests_detect_wrap_bug (test_uart_demo.HostTests.test_tests_detect_wrap_bug) ... ok
+test_truncation_recovers_next_packet (test_uart_demo.HostTests.test_truncation_recovers_next_packet) ... ok
+test_wrap_preserves_bytes_packets_and_counters (test_uart_demo.HostTests.test_wrap_preserves_bytes_packets_and_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.046s
+
+OK
+Exit code: 0

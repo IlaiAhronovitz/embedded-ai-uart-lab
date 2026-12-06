@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-12-06",
+  "python": "3.12.9",
+  "platform": "Windows",
+  "implementation": "original Python model",
+  "hardware_tested": false,
+  "zephyr_executed": false,
+  "runs": [
+    {
+      "command": [
+        "uart_demo.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Synthetic host model; not a Zephyr or hardware execution.\nCAPACITY: free=20, requested=32, copied=20, dropped=12, delivered=20\nBUG (ignored return): copied=20, reported_dropped=0 (expected 12)\nSCHEDULE drain between: packets=[1, 2, 1], dropped=0\nSCHEDULE burst then drain: packets=[1, 2], dropped=32\nWRAP offset=0: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0\nWRAP offset=63: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0\nWRAP offset=33: bytes=64, packets=[1, 2], dropped=0, bad_checksums=0, discarded=0\nBUG (wrap read) offset=63: bytes=58, packets=[2], dropped=0 (expected 64 bytes and packets [1, 2])\nRECOVERY correct: packets=[2], bad_checksums=1, discarded=20\nRECOVERY buggy: packets=[], bad_checksums=1, discarded=51\nWIRE-TIME arithmetic only: 2.777778 ms\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_uart_demo.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_back_to_back_and_all_two_chunk_splits (test_uart_demo.HostTests.test_back_to_back_and_all_two_chunk_splits) ... ok\ntest_byte_at_a_time (test_uart_demo.HostTests.test_byte_at_a_time) ... ok\ntest_capacity_32_20_12 (test_uart_demo.HostTests.test_capacity_32_20_12) ... ok\ntest_full_empty_and_zero_length (test_uart_demo.HostTests.test_full_empty_and_zero_length) ... ok\ntest_isolated_packet (test_uart_demo.HostTests.test_isolated_packet) ... ok\ntest_literal_packet_fixtures (test_uart_demo.HostTests.test_literal_packet_fixtures) ... ok\ntest_partial_insertion_then_parser_recovery (test_uart_demo.HostTests.test_partial_insertion_then_parser_recovery) ... ok\ntest_ring_against_independent_fifo_model (test_uart_demo.HostTests.test_ring_against_independent_fifo_model) ... ok\ntest_same_packets_with_two_consumer_schedules (test_uart_demo.HostTests.test_same_packets_with_two_consumer_schedules) ... ok\ntest_tests_detect_bad_resynchronization (test_uart_demo.HostTests.test_tests_detect_bad_resynchronization) ... ok\ntest_tests_detect_ignored_return_value (test_uart_demo.HostTests.test_tests_detect_ignored_return_value) ... ok\ntest_tests_detect_wrap_bug (test_uart_demo.HostTests.test_tests_detect_wrap_bug) ... ok\ntest_truncation_recovers_next_packet (test_uart_demo.HostTests.test_truncation_recovers_next_packet) ... ok\ntest_wrap_preserves_bytes_packets_and_counters (test_uart_demo.HostTests.test_wrap_preserves_bytes_packets_and_counters) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.046s\n\nOK\n"
+    }
+  ],
+  "sha256": {
+    "uart_demo.py": "884e9b366c25d3e37db80dd86f65c3e851fe1261cbfeffd2c4fb9c524d19a498",
+    "test_uart_demo.py": "608198def8260797924429e17e40791d1b135338c955d2162b944d64bbdf4140"
+  }
+}
