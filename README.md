@@ -4,7 +4,7 @@
 
 Turn an intermittent receive-path bug into a test plan: define the expected behavior, ask AI for discriminating tests, and check the results.
 
-[Download v1.0.0](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/releases/download/v1.0.0/uart-host-demo-v1.0.0.zip) · [Detailed guide](docs/GUIDE.md) · [Recorded results](evidence/run-output.txt)
+[Download v1.0.1](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/releases/download/v1.0.1/uart-host-demo-v1.0.1.zip) · [Detailed guide](docs/GUIDE.md) · [Recorded results](evidence/run-output.txt)
 
 ## The 32 / 20 / 12 example
 
@@ -16,13 +16,13 @@ This models the copy-count behavior documented for [Zephyr's ring buffer API](ht
 
 **Python 3.10+ · Standard library only · No hardware**
 
-1. [Download the ZIP](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/releases/download/v1.0.0/uart-host-demo-v1.0.0.zip) and extract it.
-2. Open a terminal inside the extracted `uart-host-demo-v1.0.0` folder.
+1. [Download the ZIP](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/releases/download/v1.0.1/uart-host-demo-v1.0.1.zip) and extract it.
+2. Open a terminal inside the extracted `uart-host-demo-v1.0.1` folder.
 3. Run the demonstration, then the tests:
 
 ```bash
 python uart_demo.py
-python -m unittest -v test_uart_demo.py
+python -m unittest -v
 ```
 
 Use `python3` if that is your system's Python command. No `pip install` is needed.
@@ -43,32 +43,53 @@ The tests also compare 3,000 deterministic operations with a separate FIFO model
 Copy the prompt below and fill in the brackets. Use the synthetic example here, or inputs permitted in your own environment.
 
 ```text
-Review this UART receive path.
+Review this UART receive
+path.
 
-Context: [MCU, RTOS/driver version, FIFO/DMA,
-baud/framing, producer chunk sizes].
-Contract: [packet format, buffer capacity,
-overflow policy, ISR/task ownership, recovery rules].
-Inputs: [permitted code, synthetic byte sequence].
+Context: [MCU, RTOS/driver
+version, FIFO/DMA,
+baud/framing, producer chunk
+sizes].
+Contract: [packet format,
+buffer capacity,
+overflow policy, ISR/task
+ownership, recovery rules].
+Inputs: [permitted code,
+synthetic byte sequence].
 
-Map peripheral -> buffer -> parser.
-Identify hardware error flags, copied/unqueued
-byte counts and parser error counters.
+Map peripheral -> buffer ->
+parser.
+Identify hardware error
+flags, copied/unqueued
+byte counts and parser error
+counters.
 
-Rank up to three hypotheses from the code.
-Design tests for partial insertion, wrap,
-consumer scheduling and parser recovery.
-Hold unrelated variables fixed.
+Rank up to three hypotheses
+from the code.
+Design tests for partial
+insertion, wrap,
+consumer scheduling and
+parser recovery.
+Hold unrelated variables
+fixed.
 
 For each test give:
-- Exact input and initial buffer/parser state.
-- Expected result from the contract.
-- Observation that distinguishes the hypotheses.
-- Host, simulator or board requirements.
+- Exact input and initial
+  buffer/parser state.
+- Expected result from the
+  contract.
+- Observation that
+  distinguishes the
+  hypotheses.
+- Host, simulator or board
+  requirements.
 
-Ask about missing requirements.
-Return a test table and the first test to run.
-Propose tests before changing code.
+Ask about missing
+requirements.
+Return a test table and the
+first test to run.
+Propose tests before
+changing code.
 ```
 
 ## Read further
@@ -89,4 +110,4 @@ Maintained by [Ilai Ahronovitz](https://github.com/IlaiAhronovitz). Corrections 
 
 Prepared with Codex and reviewed with Claude. The execution evidence records the actual local run; AI review is not hardware validation.
 
-[MIT license](LICENSE) · Validated 6 December 2026 · Release v1.0.0
+[MIT license](LICENSE) · Validated 6 December 2026 · Release v1.0.1

@@ -6,7 +6,7 @@ No packages to install. No board, serial port, network or work data needed.
 Open a terminal in this folder and run:
 
     python uart_demo.py
-    python -m unittest -v test_uart_demo.py
+    python -m unittest -v
 
 On systems where Python is named python3, replace python with python3.
 The first command explains the scenarios. The second verifies their results.
