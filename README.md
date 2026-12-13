@@ -2,6 +2,9 @@
 
 **Embedded × AI · A runnable debugging lab**
 
+[![ci](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Turn an intermittent receive-path bug into a test plan: define the expected behavior, ask AI for discriminating tests, and check the results.
 
 [Download v1.0.1](https://github.com/IlaiAhronovitz/embedded-ai-uart-lab/releases/download/v1.0.1/uart-host-demo-v1.0.1.zip) · [Detailed guide](docs/GUIDE.md) · [Recorded results](evidence/run-output.txt)
